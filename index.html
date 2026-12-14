@@ -1,232 +1,180 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>4° Rural Bike Lobería | Crono Sudeste</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --color-amarillo: #f4c430;
-            --color-rojo: #d62828;
-            --color-azul: #1d4ed8;
-            --color-oscuro: #14171c;
-            --color-oscuro-card: #1e232b;
-            --color-fondo: #f3f4f6;
-            --color-tarjeta: #ffffff;
-            --color-texto: #111827;
-            --color-gris: #4b5563;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripciones | 4º Rural Bike Aero Club Lobería - Crono Sudeste</title>
+  <script src="https://tailwindcss.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .btn-select { transition: all 0.2s ease; }
+    .btn-select.active { background-color: #facc15; color: #0f172a; border-color: #facc15; font-weight: 700; }
+    .step-line { height: 4px; border-radius: 999px; transition: background-color 0.3s ease; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-        body { background-color: var(--color-fondo); color: var(--color-texto); line-height: 1.5; }
+  <!-- Barra superior de aviso -->
+  <div class="bg-[#facc15] text-[#0f172a] text-center text-xs sm:text-sm font-bold py-2 px-4">
+    ⏳ Cierre de inscripciones: Viernes 18 de Diciembre a las 20:00 hs · Cronometraje con Chips por Crono Sudeste
+  </div>
 
-        .top-banner {
-            background-color: var(--color-oscuro);
-            color: var(--color-amarillo);
-            text-align: center;
-            padding: 10px 15px;
-            font-size: 0.9rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            border-bottom: 3px solid var(--color-amarillo);
-        }
+  <!-- Encabezado -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-[#0b132b] text-[#facc15] font-extrabold px-3 py-1.5 rounded-xl text-sm tracking-wide">
+          CRONO SUDESTE
+        </div>
+        <span class="font-bold text-slate-800 hidden sm:inline">4º Rural Bike · Aero Club Lobería</span>
+      </div>
+      <div class="flex items-center gap-4 text-sm font-semibold">
+        <button onclick="mostrarPantalla('inicio')" class="text-slate-600 hover:text-slate-900">Inicio</button>
+        <button onclick="irAInscripcion()" class="bg-[#facc15] hover:bg-yellow-400 text-[#0f172a] px-4 py-2 rounded-full font-bold transition">
+          Inscribirme
+        </button>
+      </div>
+    </div>
+  </header>
 
-        header {
-            background: var(--color-tarjeta);
-            padding: 14px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 1.25rem; text-decoration: none; color: var(--color-oscuro); font-style: italic; }
-        .brand img { height: 42px; width: auto; background: var(--color-oscuro); padding: 4px 8px; border-radius: 6px; }
-        .nav-links { display: flex; gap: 22px; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--color-texto); font-weight: 600; font-size: 0.95rem; }
-        .btn-contacto {
-            background-color: var(--color-amarillo);
-            color: var(--color-oscuro) !important;
-            padding: 9px 20px;
-            border-radius: 25px;
-            font-weight: 800 !important;
-        }
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
 
-        .evento-hero {
-            background: linear-gradient(135deg, var(--color-oscuro) 0%, #242b35 100%);
-            color: #ffffff;
-            padding: 35px 5%;
-            border-bottom: 4px solid var(--color-amarillo);
-        }
-        .hero-inner { max-width: 1150px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-        .badge-aniversario {
-            display: inline-block;
-            background: var(--color-amarillo);
-            color: var(--color-oscuro);
-            font-weight: 800;
-            font-size: 0.8rem;
-            padding: 4px 12px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-        .hero-title h1 { font-size: 2.3rem; font-weight: 900; line-height: 1.1; text-transform: uppercase; }
-        .hero-title p { color: #d1d5db; margin-top: 6px; font-size: 1.05rem; }
-        .hero-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-        .pill { background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: #f3f4f6; }
+    <!-- ==================== PANTALLA 1: CALCULADORA Y COSTOS ==================== -->
+    <section id="pantalla-inicio" class="space-y-8">
+      
+      <!-- Banner Evento -->
+      <div class="bg-gradient-to-r from-[#0b132b] to-[#1c2541] text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div>
+          <span class="inline-block bg-[#facc15] text-[#0b132b] text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-3">
+            70º Aniversario Aero Club Lobería
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            4º Rural Bike Lobería
+          </h1>
+          <p class="text-slate-300 mt-2 text-sm sm:text-base">
+            📅 Domingo 20 de Diciembre 2026 · 📍 Predio Aero Club Lobería · 🍔 Servicio de Cantina
+          </p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-sm shrink-0">
+          <p class="font-bold text-[#facc15]">Incluye con tu inscripción:</p>
+          <p class="text-slate-200 mt-1">✔ Kit corredor · ✔ Seguro · ✔ Ambulancia<br>✔ Crono con chips · ✔ Clasificación</p>
+        </div>
+      </div>
 
-        .container { max-width: 1150px; margin: 35px auto; padding: 0 20px; }
-        .hidden { display: none !important; }
-
-        .grid-paso1 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 35px; align-items: start; }
-        @media (max-width: 850px) { .grid-paso1 { grid-template-columns: 1fr; } .nav-links { display: none; } .hero-title h1 { font-size: 1.8rem; } }
-
-        .card-categoria {
-            background-color: var(--color-oscuro);
-            color: #ffffff;
-            padding: 32px;
-            border-radius: 16px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-        }
-        .card-categoria h2 { font-size: 2rem; margin-bottom: 22px; font-weight: 900; color: var(--color-amarillo); }
-        .step-label { font-weight: 700; margin-bottom: 10px; display: block; font-size: 1rem; color: #e5e7eb; }
-
-        .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
-        @media (max-width: 500px) { .options-grid { grid-template-columns: 1fr; } }
-        .options-rama { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+      <!-- Grid Principal: Calculadora a la izquierda / Precios a la derecha -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        .opt-btn {
-            background: var(--color-oscuro-card);
-            border: 2px solid #2e3642;
-            color: #fff;
-            padding: 14px 10px;
-            border-radius: 12px;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.2s;
-        }
-        .opt-btn strong { display: block; font-size: 1rem; margin-bottom: 2px; }
-        .opt-btn span { font-size: 0.8rem; color: #9ca3af; font-weight: 600; }
+        <!-- Bloque Oscuro: Tu Categoría -->
+        <div class="lg:col-span-7 bg-[#0b132b] text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+          <h2 class="text-3xl font-extrabold mb-6">Tu categoría</h2>
 
-        .opt-btn.active[data-tipo="princ"] { background: var(--color-amarillo); color: var(--color-oscuro); border-color: var(--color-amarillo); }
-        .opt-btn.active[data-tipo="princ"] span { color: var(--color-oscuro); }
+          <!-- 1. Modalidad -->
+          <div class="mb-6">
+            <label class="block text-sm font-bold text-slate-300 mb-3">1. ¿En qué te anotás?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="seleccionarModalidad('Principiantes')" id="mod-Principiantes"
+                class="btn-select border border-slate-600 rounded-2xl p-3.5 text-center hover:border-[#facc15]">
+                <div class="font-extrabold text-base">Principiantes</div>
+                <div class="text-xs opacity-80 mt-0.5">17 K · 1 Vuelta</div>
+              </button>
+              <button type="button" onclick="seleccionarModalidad('Promocional')" id="mod-Promocional"
+                class="btn-select border border-slate-600 rounded-2xl p-3.5 text-center hover:border-[#facc15]">
+                <div class="font-extrabold text-base">Promocional</div>
+                <div class="text-xs opacity-80 mt-0.5">34 K · 2 Vueltas</div>
+              </button>
+              <button type="button" onclick="seleccionarModalidad('Competitiva')" id="mod-Competitiva"
+                class="btn-select active border border-slate-600 rounded-2xl p-3.5 text-center hover:border-[#facc15]">
+                <div class="font-extrabold text-base">Competitiva</div>
+                <div class="text-xs opacity-80 mt-0.5">51 K · 3 Vueltas</div>
+              </button>
+            </div>
+          </div>
 
-        .opt-btn.active[data-tipo="promo"] { background: var(--color-rojo); color: #fff; border-color: var(--color-rojo); }
-        .opt-btn.active[data-tipo="promo"] span { color: #fee2e2; }
+          <!-- 2. Rama -->
+          <div class="mb-6">
+            <label class="block text-sm font-bold text-slate-300 mb-3">2. Rama</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="seleccionarRama('F')" id="rama-F"
+                class="btn-select border border-slate-600 rounded-2xl py-3.5 px-4 font-bold text-center hover:border-[#facc15]">
+                Damas
+              </button>
+              <button type="button" onclick="seleccionarRama('M')" id="rama-M"
+                class="btn-select active border border-slate-600 rounded-2xl py-3.5 px-4 font-bold text-center hover:border-[#facc15]">
+                Caballeros
+              </button>
+            </div>
+          </div>
 
-        .opt-btn.active[data-tipo="comp"] { background: var(--color-azul); color: #fff; border-color: var(--color-azul); }
-        .opt-btn.active[data-tipo="comp"] span { color: #dbeafe; }
+          <!-- 3. Año de nacimiento -->
+          <div class="mb-6">
+            <label for="anio-nacimiento" class="block text-sm font-bold text-slate-300 mb-2">3. Año de nacimiento</label>
+            <input type="number" id="anio-nacimiento" placeholder="Ej.: 1985" min="1930" max="2012"
+              oninput="calcularCategoria()"
+              class="w-full bg-white text-slate-900 font-bold text-lg rounded-2xl px-4 py-3.5 focus:outline-none focus:ring-4 focus:ring-[#facc15]/50" />
+          </div>
 
-        .opt-btn.active.rama-btn { background: var(--color-amarillo); color: var(--color-oscuro); border-color: var(--color-amarillo); }
+          <!-- Resultado dinámico de categoría -->
+          <div id="caja-resultado-cat" class="hidden bg-[#facc15] text-[#0b132b] rounded-2xl p-5 mb-6 transition-all">
+            <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">Tu categoría asignada</div>
+            <div id="texto-categoria" class="text-2xl sm:text-3xl font-extrabold mt-1">Master B1</div>
+            <div id="detalle-categoria" class="text-sm font-semibold mt-1 opacity-90">42 años al 31/12/2026 · 51 km</div>
+          </div>
 
-        .input-anio {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 10px;
-            border: 2px solid #2e3642;
-            background: #ffffff;
-            color: var(--color-oscuro);
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
+          <div id="caja-error-edad" class="hidden bg-red-500/20 border border-red-400 text-red-200 rounded-2xl p-4 mb-6 text-sm font-semibold">
+            ⚠️ Edad mínima requerida: 14 años cumplidos al 31/12/2026 (nacidos hasta 2012).
+          </div>
 
-        .resultado-box {
-            background-color: var(--color-amarillo);
-            color: var(--color-oscuro);
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 22px;
-        }
-        .resultado-box h3 { font-size: 1.75rem; font-weight: 900; margin-bottom: 4px; }
-        .resultado-box p { font-size: 0.95rem; font-weight: 600; }
+          <button type="button" onclick="irAInscripcion()"
+            class="w-full bg-[#facc15] hover:bg-yellow-300 text-[#0b132b] font-extrabold text-lg py-4 rounded-2xl shadow-lg transition">
+            Inscribirme ahora →
+          </button>
+        </div>
 
-        .btn-inscribirme {
-            width: 100%;
-            padding: 16px;
-            border-radius: 30px;
-            border: none;
-            background-color: #ffffff;
-            color: var(--color-oscuro);
-            font-size: 1.1rem;
-            font-weight: 900;
-            cursor: pointer;
-            transition: transform 0.15s;
-            text-transform: uppercase;
-        }
-        .btn-inscribirme:hover { transform: scale(1.02); background-color: var(--color-amarillo); }
+        <!-- Bloque Derecho: Costo de inscripción -->
+        <div class="lg:col-span-5 space-y-6">
+          <h2 class="text-3xl font-extrabold text-slate-900">Costo de inscripción</h2>
 
-        .costos-section h2 { font-size: 2.1rem; font-weight: 900; margin-bottom: 8px; }
-        .costos-sub { color: var(--color-gris); font-weight: 600; margin-bottom: 20px; }
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <span class="text-sm font-bold text-slate-500">Vigente hasta el 18/12 (20:00 hs)</span>
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-1 rounded-full">Inscripción Abierta</span>
+            </div>
 
-        .precio-card-unica {
-            background: var(--color-tarjeta);
-            padding: 28px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            border: 1px solid #e5e7eb;
-        }
-        .precio-fila {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 0;
-            border-bottom: 1px solid #f3f4f6;
-        }
-        .precio-fila:last-child { border-bottom: none; }
-        .cat-tag {
-            display: inline-block;
-            padding: 5px 14px;
-            border-radius: 6px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-        }
-        .tag-princ { background: var(--color-amarillo); color: var(--color-oscuro); }
-        .tag-promo { background: var(--color-rojo); color: #ffffff; }
-        .tag-comp { background: var(--color-azul); color: #ffffff; }
-        .cat-dist { display: block; font-size: 0.85rem; color: var(--color-gris); margin-top: 4px; font-weight: 600; }
-        .precio-valor { font-size: 1.75rem; font-weight: 900; color: var(--color-oscuro); }
+            <!-- Precio Principiantes -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-yellow-50 border border-yellow-200">
+              <div>
+                <span class="inline-block bg-[#facc15] text-[#0b132b] text-xs font-extrabold px-2.5 py-0.5 rounded-md mb-1">17 K</span>
+                <div class="font-extrabold text-lg text-slate-900">Principiante</div>
+                <div class="text-xs text-slate-500">Caballeros y Damas Única</div>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">$35.000</div>
+            </div>
 
-        .incluye-box {
-            margin-top: 20px;
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            padding: 18px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            color: #78350f;
-        }
-        .incluye-box strong { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--color-oscuro); }
+            <!-- Precio Promocional -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-red-50 border border-red-200">
+              <div>
+                <span class="inline-block bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md mb-1">34 K</span>
+                <div class="font-extrabold text-lg text-slate-900">Promocional</div>
+                <div class="text-xs text-slate-500">Categorías por edad</div>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">$40.000</div>
+            </div>
 
-        .card-paso {
-            max-width: 650px;
-            margin: 0 auto;
-            background: var(--color-tarjeta);
-            padding: 36px;
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
-        }
-        .monto-gigante { font-size: 3.2rem; font-weight: 900; margin: 8px 0; color: var(--color-oscuro); }
-        
-        .datos-banco { margin: 22px 0; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; padding: 18px 0; }
-        .fila-dato { display: flex; align-items: center; margin-bottom: 14px; gap: 15px; flex-wrap: wrap; }
-        .fila-dato label { width: 80px; font-weight: 700; color: var(--color-gris); }
-        .fila-dato span { font-size: 1.05rem; font-weight: 700; word-break: break-all; }
-        
-        .btn-copiar {
-            background: #f3f4f6;
-            border: 1px solid #d1d5db;
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .btn-copiar:hover { background: var(--color-amarillo); border-color: var(--color-amarillo); }
+            <!-- Precio Competitiva -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-blue-50 border border-blue-200">
+              <div>
+                <span class="inline-block bg-blue-700 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md mb-1">51 K</span>
+                <div class="font-extrabold text-lg text-slate-900">Competitiva</div>
+                <div class="text-xs text-slate-500">Elite y Master por edad</div>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">$45.000</div>
+            </div>
+          </div>
+        </div>
 
+      </div>
+    </section>
 
+    <!-- ==================== PANTALLA 2: FORMULARIO POR PASOS ==================== -->
