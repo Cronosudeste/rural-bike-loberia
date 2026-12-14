@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripciones | 4° Rural Bike Aero Club Lobería</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background-color: #1e293b; border: 1px solid #334155; }
+    .badge-principiante { background-color: #eab308; color: #0f172a; }
+    .badge-promocional { background-color: #ef4444; color: #ffffff; }
+    .badge-competitiva { background-color: #2563eb; color: #ffffff; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ENCABEZADO -->
+  <header class="bg-gradient-to-b from-slate-900 to-slate-800 border-b border-slate-700 py-6 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="inline-block bg-yellow-500 text-slate-950 font-black text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+        70° Aniversario Aero Club Lobería
+      </span>
+      <h1 class="text-3xl md:text-4xl font-black tracking-tight text-white uppercase">
+        4° Rural Bike <span class="text-yellow-400">Aero Club Lobería</span>
+      </h1>
+      <p class="text-slate-300 mt-2 font-medium">
+        Domingo 20 de Diciembre 2026 &bull; Fiscaliza: <span class="text-white font-bold">Crono Sudeste</span>
+      </p>
+      <div class="mt-3 inline-block bg-slate-900/80 border border-slate-700 rounded-lg px-4 py-1.5 text-xs text-slate-300">
+        Cierre de inscripciones: <strong class="text-yellow-400">Viernes 18/12 a las 20:00 hs</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN PESTAÑAS -->
+  <nav class="max-w-3xl w-full mx-auto px-4 mt-6 flex gap-2">
+    <button onclick="cambiarTab('inscripcion')" id="tab-inscripcion" class="flex-1 py-3 rounded-xl font-bold text-sm uppercase tracking-wide bg-yellow-500 text-slate-950 shadow-lg transition">
+      1. Formulario de Inscripción
+    </button>
+    <button onclick="cambiarTab('inscriptos')" id="tab-inscriptos" class="flex-1 py-3 rounded-xl font-bold text-sm uppercase tracking-wide bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+      2. Lista de Inscriptos
+    </button>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-3xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- SECCIÓN INSCRIPCIÓN -->
+    <section id="sec-inscripcion">
+      <div id="cartel-cerrado" class="hidden card rounded-2xl p-8 text-center border-red-500/50">
+        <h2 class="text-2xl font-black text-red-400 uppercase">Inscripciones Cerradas</h2>
+        <p class="text-slate-300 mt-2">El período de inscripción online finalizó el Viernes 18 de Diciembre a las 20:00 hs.</p>
+      </div>
+
+      <form id="form-inscripcion" class="space-y-6">
+        
+        <!-- PASO 1: MODALIDAD -->
+        <div class="card rounded-2xl p-5 md:p-6 shadow-xl">
+          <h2 class="text-lg font-extrabold uppercase text-yellow-400 mb-4 flex items-center gap-2">
+            <span class="bg-yellow-500 text-slate-950 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-black">1</span>
+            Elegí tu distancia
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="distancia" value="Principiantes 17K" data-precio="35000" class="peer sr-only" required onchange="recalcular()">
+              <div class="rounded-xl p-4 border-2 border-slate-700 bg-slate-900/50 peer-checked:border-yellow-400 peer-checked:bg-yellow-500/10 transition text-center">
+                <span class="badge-principiante text-xs font-black uppercase px-2.5 py-0.5 rounded">Principiantes</span>
+                <div class="text-2xl font-black mt-2">17 K</div>
+                <div class="text-lg font-bold text-yellow-400 mt-1">$ 35.000</div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="distancia" value="Promocional 34K" data-precio="40000" class="peer sr-only" onchange="recalcular()">
+              <div class="rounded-xl p-4 border-2 border-slate-700 bg-slate-900/50 peer-checked:border-red-500 peer-checked:bg-red-500/10 transition text-center">
+                <span class="badge-promocional text-xs font-black uppercase px-2.5 py-0.5 rounded">Promocional</span>
+                <div class="text-2xl font-black mt-2">34 K</div>
+                <div class="text-lg font-bold text-red-400 mt-1">$ 40.000</div>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="distancia" value="Competitiva 51K" data-precio="45000" class="peer sr-only" onchange="recalcular()">
+              <div class="rounded-xl p-4 border-2 border-slate-700 bg-slate-900/50 peer-checked:border-blue-500 peer-checked:bg-blue-500/10 transition text-center">
+                <span class="badge-competitiva text-xs font-black uppercase px-2.5 py-0.5 rounded">Competitiva</span>
+                <div class="text-2xl font-black mt-2">51 K</div>
+                <div class="text-lg font-bold text-blue-400 mt-1">$ 45.000</div>
+              </div>
+            </label>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 text-center">
+            Incluye: Kit corredor &bull; Seguro &bull; Ambulancia en predio &bull; Crono con chips &bull; Clasificación
+          </p>
+        </div>
+
+        <!-- PASO 2: DATOS DEL CORREDOR -->
+        <div class="card rounded-2xl p-5 md:p-6 shadow-xl">
+          <h2 class="text-lg font-extrabold uppercase text-yellow-400 mb-4 flex items-center gap-2">
+            <span class="bg-yellow-500 text-slate-950 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-black">2</span>
+            Datos del corredor
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Apellido *</label>
+              <input type="text" id="apellido" required placeholder="Ej: Pérez" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:border-yellow-400 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Nombre *</label>
+              <input type="text" id="nombre" required placeholder="Ej: Juan" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:border-yellow-400 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">DNI (sin puntos) *</label>
+              <input type="number" id="dni" required placeholder="Ej: 32456789" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:border-yellow-400 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Sexo *</label>
+              <select id="sexo" required onchange="recalcular()" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:border-yellow-400 focus:outline-none">
+                <option value="">Seleccionar...</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Fecha de Nacimiento *</label>
+              <input type="date" id="fechaNac" required onchange="recalcular()" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:border-yellow-400 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Edad al 31/12/2026</label>
+              <input type="text" id="edad" readonly placeholder="Se calcula sola" class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-yellow-400 font-bold cursor-not-allowed">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Localidad *</label>
+              <input type="text" id="localidad" required placeholder="Ej: Lobería" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:border-yellow-400 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" required placeholder="Ej: 2262 123456" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white focus:border-yellow-400 focus:outline-none">
+            </div>
+          </div>
+
+          <!-- RESUMEN AUTOMÁTICO DE CATEGORÍA -->
+          <div class="mt-5 p-4 rounded-xl bg-slate-900 border border-yellow-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs uppercase text-slate-400 block">Categoría asignada automáticamente:</span>
+              <span id="categoria-texto" class="text-base font-black text-white">Completá distancia, sexo y fecha de nacimiento</span>
+            </div>
+            <div class="sm:text-right">
+              <span class="text-xs uppercase text-slate-400 block">Total a transferir:</span>
+              <span id="monto-texto" class="text-xl font-black text-yellow-400">$ 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 3: PAGO Y COMPROBANTE -->
+        <div class="card rounded-2xl p-5 md:p-6 shadow-xl">
+          <h2 class="text-lg font-extrabold uppercase text-yellow-400 mb-4 flex items-center gap-2">
